@@ -1,2 +1,7 @@
-# The_Boat
-simple turtle like space game
+# dx9_shaderSandbox
+Песочница для шейдерных экспериментов на платформе directx9
+Использованные ресурсы
+
+https://learn.microsoft.com/ru-ru/windows/win32/api/d3d9/
+https://www.frolov-lib.ru/books/bsp/v22/index.html
+https://frolov-lib.ru/books/bsp/v14/index.html
