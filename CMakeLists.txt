@@ -4,6 +4,16 @@ project(the_boat)
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+include(FetchContent)
+FetchContent_Declare(
+		minlzma
+		GIT_REPOSITORY https://github.com/ionescu007/minlzma.git
+		GIT_TAG v1.1.5
+		GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(minlzma)
+target_compile_definitions(minlzlib PRIVATE "_In_=")
+
 add_executable(${PROJECT_NAME}
         src/main.cpp
         src/FileBuffer.cpp
@@ -11,6 +21,11 @@ add_executable(${PROJECT_NAME}
         src/Sprite.cpp
 		src/math.obj
 		src/Background.cpp
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+		"${minlzma_SOURCE_DIR}"
+		"${minlzma_SOURCE_DIR}/minlzlib"
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
@@ -35,9 +50,12 @@ target_link_options(${PROJECT_NAME} PRIVATE
         -Wl,--strip-all
 )
 
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
     gdiplus
     msvcrt
+	winmm
     d3d9
     d3dx9
+	minlzlib
 )

@@ -7,6 +7,7 @@
 
 #pragma once
 #include <cstdio>
+#include <cstddef>
 
 #define imp __declspec(dllimport)
 namespace dylink {
@@ -21,6 +22,10 @@ namespace dylink {
     imp void fclose(void*);
     imp void* memcpy(void*, const void*, size_t);
     imp void exit(int);
+    imp int sprintf(char *buffer, const char *format, ...);
+    size_t fwrite(const void *buffer, size_t size, size_t count, FILE *stream);
+    size_t strlen(const char*);
+    void *memset(void *dest, int ch, size_t count);
     }
 }
 

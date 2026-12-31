@@ -11,7 +11,7 @@
 #define RADIUS 2
 
 
-#define BKG_COLOR 30
+#define BKG_COLOR 0
 struct Background {
     Sprite sprite;
     bool isInit = false;
