@@ -21,6 +21,7 @@ add_executable(${PROJECT_NAME}
         src/Sprite.cpp
 		src/math.obj
 		src/Background.cpp
+		src/VirtualMachine.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -41,6 +42,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
         -fno-threadsafe-statics
         -fno-math-errno
 		-mno-stack-arg-probe
+		-freflection
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
