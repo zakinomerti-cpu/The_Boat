@@ -8,21 +8,24 @@
 #include <d3d9.h>
 
 inline LPDIRECT3D9       d3d = nullptr;
-inline LPDIRECT3DDEVICE9 dev = nullptr;
-inline D3DPRESENT_PARAMETERS d3dpp = {0};
+struct MYD3DWINDOW {
+    LPDIRECT3DDEVICE9 dev = nullptr;
+    D3DPRESENT_PARAMETERS p = {0};
+    HWND hwnd = nullptr;
+};
 
-inline void D3DINIT(HWND window) {
+inline void D3DINIT(MYD3DWINDOW* wnd) {
     d3d = Direct3DCreate9(D3D_SDK_VERSION);
     if (!d3d) ExitProcess(-1);
 
-    d3dpp.SwapEffect = D3DSWAPEFFECT_DISCARD;
-    d3dpp.Windowed = TRUE;
-    d3dpp.hDeviceWindow = window;
+    wnd->p.SwapEffect = D3DSWAPEFFECT_DISCARD;
+    wnd->p.Windowed = TRUE;
+    wnd->p.hDeviceWindow = wnd->hwnd;
 
     if (FAILED(d3d->CreateDevice(
-        0, D3DDEVTYPE_HAL, window,
+        0, D3DDEVTYPE_HAL, wnd->hwnd,
         D3DCREATE_SOFTWARE_VERTEXPROCESSING,
-        &d3dpp, &dev)))
+        &wnd->p, &wnd->dev)))
     {
         MessageBoxA(nullptr, "Failed to create device", "Error", MB_OK);
         exit(-1);

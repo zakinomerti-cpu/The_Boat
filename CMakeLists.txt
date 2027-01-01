@@ -36,6 +36,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
+		-g
         -Os
         -fno-exceptions
         -fno-rtti
@@ -49,7 +50,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
         -nostdlib
         -Wl,-e,_entry
         -Wl,--subsystem,console:4.0
-        -Wl,--strip-all
+
 )
 
 
@@ -57,6 +58,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     gdiplus
     msvcrt
 	winmm
+	uxtheme
     d3d9
     d3dx9
 	minlzlib
