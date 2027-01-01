@@ -15,6 +15,10 @@ public:
     MidiSound() : m_id(0), m_loop(false), m_loaded(false) {}
     ~MidiSound() { close(); }
 
+    void destroy() {
+        close();
+    }
+
     void load(const char* filepath) {
         close();
         static int next_id = 1;
@@ -83,6 +87,7 @@ private:
         dylink::sprintf(cmd, "close mid_%d", m_id);
         mciSendStringA(cmd, nullptr, 0, nullptr);
         m_loaded = false;
+        dylink::printf("mci shutdown finished\n");
     }
 };
 

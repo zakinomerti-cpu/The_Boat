@@ -8,6 +8,10 @@
 #include <cstdint>
 #include <windows.h>
 
+/*
+Generated with google ai search. I have no idea
+how it works, but it works
+*/
 struct FastRandom {
     uint64_t state;
 

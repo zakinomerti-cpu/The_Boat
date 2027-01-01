@@ -13,6 +13,7 @@ struct Scene {
     virtual int init(MYD3DWINDOW* dx, MYMAINWINDOW* wnd);
     virtual int process();
     virtual void destroy();
+    virtual int restart();
 };
 
 

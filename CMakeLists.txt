@@ -14,6 +14,16 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(minlzma)
 target_compile_definitions(minlzlib PRIVATE "_In_=")
 
+add_custom_command(
+		OUTPUT "${MATH_OBJ}"
+		COMMAND "${NASM_EXECUTABLE}" -f win32
+		"${CMAKE_CURRENT_SOURCE_DIR}/src/math.asm"
+		-o "${MATH_OBJ}"
+		DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/math.asm"
+		COMMENT "Assembling math.asm using NASM"
+		VERBATIM
+)
+
 add_executable(${PROJECT_NAME}
         src/main.cpp
         src/FileBuffer.cpp
@@ -36,7 +46,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
-		-g
         -Os
         -fno-exceptions
         -fno-rtti
@@ -50,6 +59,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
         -nostdlib
         -Wl,-e,_entry
         -Wl,--subsystem,console:4.0
+		-Wl,--strip-all
 
 )
 

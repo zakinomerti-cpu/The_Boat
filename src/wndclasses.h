@@ -11,7 +11,7 @@
 #include <uxtheme.h>
 
 /*
-function created with ai
+function created with google ai search
 */
 inline void set_classic_frame(HWND hwnd) {
     // Отключаем тему Windows 10/11 для этого окна
@@ -20,11 +20,6 @@ inline void set_classic_frame(HWND hwnd) {
     // Добавляем классическую объёмную внутреннюю рамку (при желании)
     LONG_PTR ex = GetWindowLongPtrA(hwnd, GWL_EXSTYLE);
     SetWindowLongPtrA(hwnd, GWL_EXSTYLE, ex | WS_EX_CLIENTEDGE);
-
-    SetWindowPos(
-        hwnd, nullptr, 0, 0, 0, 0,
-        SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED
-    );
 }
 
 
@@ -45,9 +40,13 @@ struct MYMAINWINDOW {
     HWND about              = nullptr;
     HWND show_help          = nullptr;
 
-    void update_title(const char* title) const {
+    void set_title(const char* title) const {
         SetWindowTextA(hwnd, title);
     }
+};
+
+struct MYEDITWINDOW {
+
 };
 
 
@@ -105,7 +104,7 @@ static LRESULT CALLBACK MainWindowProc
                 WS_CHILD|WS_VISIBLE, 500, 0, 100, 50,
                 hwnd, nullptr, nullptr, nullptr
             );
-            wndclasses::MainWindow->turn_sfx       = CreateWindowA("button", "CONTROLS",
+            wndclasses::MainWindow->turn_sfx       = CreateWindowA("button", "RESET UI",
                 WS_CHILD|WS_VISIBLE, 600, 0, 100, 50,
                 hwnd, nullptr, nullptr, nullptr
             );
@@ -242,6 +241,14 @@ inline HWND CreateWorkspaceWindow() {
 static LRESULT CALLBACK DxProc
 (HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
+
+    if (msg == WM_CLOSE) {
+        if (wndclasses::DxWindow->onClose) {
+            return wndclasses::DxWindow->onClose();
+        }
+        ShowWindow(hwnd, SW_HIDE);
+    }
+
     if (msg == WM_CREATE) {
     }
 
@@ -249,19 +256,33 @@ static LRESULT CALLBACK DxProc
         return 0;
     }
     if (msg == WM_SIZE) {
-        if (!wndclasses::DxWindow->dev) return 0;
-        D3DVIEWPORT9 vp = {0};
-        vp.X = 0;
-        vp.Y = 0;
-        vp.Width = LOWORD(lp);
-        vp.Height = HIWORD(lp);
-        vp.MinZ = 0.0f;
-        vp.MaxZ = 1.0f;
+        auto* dev = wndclasses::DxWindow->dev;
+        if (!dev) return 0;
 
-        wndclasses::DxWindow->p.BackBufferWidth = vp.Width;
-        wndclasses::DxWindow->p.BackBufferHeight = vp.Height;
-        wndclasses::DxWindow->dev->Reset(&wndclasses::DxWindow->p);
-        wndclasses::DxWindow->dev->SetViewport(&vp);
+        UINT width  = LOWORD(lp);
+        UINT height = HIWORD(lp);
+
+        if (width == 0 || height == 0)
+            return 0;
+
+        wndclasses::DxWindow->p.BackBufferWidth  = width;
+        wndclasses::DxWindow->p.BackBufferHeight = height;
+
+        dev->Reset(&wndclasses::DxWindow->p);
+        D3DVIEWPORT9 vp = {};
+        vp.X      = 0;
+        vp.Y      = 0;
+        vp.Width  = width;
+        vp.Height = height;
+        vp.MinZ   = 0.0f;
+        vp.MaxZ   = 1.0f;
+
+        dev->SetViewport(&vp);
+        D3DMATRIX projection = MatrixIdentity();
+        projection._11 = static_cast<float>(height) /
+                         static_cast<float>(width);
+
+        dev->SetTransform(D3DTS_PROJECTION, &projection);
         return 0;
     }
     if (msg == WM_CREATE) {

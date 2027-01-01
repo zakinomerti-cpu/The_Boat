@@ -1,13 +1,8 @@
 #include <windows.h>
 #include <d3d9.h>
-#include "Sprite.h"
 #include <string_view>
 #include <gdiplus.h>
-#include "dylink.h"
-#include "resources.h"
 #include "Background.h"
-#include "extract.h"
-#include "MidiSound.h"
 #include "dx.h"
 #include "wndclasses.h"
 #include "scenes/main_menu.h"
@@ -37,6 +32,7 @@ extern "C" int entry() {
         mainMenu->process();
     }
 
+    mainMenu->destroy();
     d3d_window->dev->Release();
     d3d->Release();
     Gdiplus::GdiplusShutdown(gdiplusToken);
